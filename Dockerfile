@@ -1,4 +1,4 @@
-FROM --platform=$BUILDPLATFORM node:26.13.1-trixie-slim@sha256:e6bedef217677b276c591795e169840edd9096dbf13f29df8ef8d1856b8820bc AS build
+FROM --platform=$BUILDPLATFORM node:26.15.0-trixie-slim@sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818 AS build
 WORKDIR /src
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN npm install -g --allow-scripts=pnpm "$(node -p "require('./package.json').packageManager")"
@@ -18,7 +18,7 @@ RUN pnpm deploy --legacy --prod --filter @cellar/backend /stage/backend \
   && ln -s "$(realpath --relative-to="$(dirname "${contract}")" /stage/contract)" "${contract}" \
   && ln -s "$(realpath --relative-to=/stage/contract "$(dirname "$(dirname "${contract}")")")" /stage/contract/node_modules
 
-FROM node:26.13.1-trixie-slim@sha256:e6bedef217677b276c591795e169840edd9096dbf13f29df8ef8d1856b8820bc AS final
+FROM node:26.15.0-trixie-slim@sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818 AS final
 ARG CELLAR_VERSION
 LABEL org.opencontainers.image.version="${CELLAR_VERSION}" \
   org.opencontainers.image.source="https://github.com/ul0gic/cellar"
